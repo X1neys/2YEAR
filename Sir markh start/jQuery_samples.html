@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Tutorial</title>
+    <link rel = "stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        /* Left menu styling */
+        #menu{
+            width: 200px;
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #menu h2{
+            text-align: center;
+        }
+        #menu ul{
+            list-style: none;
+            padding: 0;
+        }
+        #menu ul li{
+            margin: 10px 0;
+        }
+        #menu ul li a{
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            display: block;
+            padding: 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        #menu ul li a:hover{
+            background-color: #575757;
+        }
+        /*Right content area */
+        #content{
+            flex-grow: 1;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #content h2{
+            color: #333;
+        }
+        .tutorial-section{
+            display: none;
+        }
+        .output{
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 16px;
+            color: #333
+        }
+
+        input[type="text"],input[type="number"],select{
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+            width: 100%;
+            border-radius: 4px;
+            border:1px solid #ddd;
+        }
+        button{
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        button:hover{
+            background-color: #575757;
+        }
+    </style>
+    </head>
+<body>
+    <!-- Left Menu -->
+    <div id="menu">
+        <h2>jQuery Samples</h2>
+        <ul>
+            <li><a herf="#"data-tutorial="variables">Variables and Data</a></li>
+            <li><a herf="#"data-tutorial="add-number">Add Two Numbers</a></li>
+            <li><a herf="#"data-tutorial="if-statment">If-Statement</a></li>
+            <li><a herf="#"data-tutorial="loops">Loops</a></li>
+            <li><a herf="#"data-tutorial="arrays">Arrays</a></li>
+            <li><a herf="#"data-tutorial="strings">Strings and Parsing</a></li>        
+            <li><a herf="#"data-tutorial="functions">Functions</a></li>
+            <li><a herf="#"data-tutorial="events">Event Listeners</a></li>
+            <li><a herf="#"data-tutorial="control-manipulation">Control Manipulation</a></li>
+        </ul>
+    </div>
+    <!-- Right Content -->
+<div id="content">
+    <div id="variables" class="tutorial-section">
+        <h2>Variables and Data</h2>
+        <p>Enter your name and age:</p>
+        <input type="text" id="var-name" placeholder="Enter your name">
+        <input type="number" id="var-age" placeholder="Enter your age">
+        <button id="var-submit">Submit</button>
+        <div class="output" id="output-variables"></div>
+    </div>
+
+    <div id = "add-number" class="tutorial-section">
+        <h2>Add Two Numbers</h2>
+        <p>Enter two numbers to add:</p>
+        <input type="number" id="num1" placeholder="Enter first number">
+        <input type="number" id="num2" placeholder="Enter second number">
+        <button id="add-submit">Add Numbers</button>
+        <div class="output" id="output-add-numbers"></div>
+    </div>
+
+
+    <div id="if-statment" class="tutorial-section">
+        <h2>If Statement(Grade Check)</h2>
+        <p>Enter a grade to check if the student passed:</p>
+        <input type="number" id="grade" placeholder="Enter grade">
+        <button id="grade-submit">Check Grade</button>
+        <div class="output" id="output-if-statment"></div>
+    </div>
+
+    <div id="loops" class="tutorial-section">
+        <h2>Loops (for & while)</h2>
+        <p>Enter a number to see the output of a<code>for</code>loop:</p>
+        <input type="number" id="loop-number" placeholder="Enter a number">
+        <button id="loop-submit">Run Loop</button>
+        <div class="output" id="output-loops"></div>
+    </div>
+
+    <div id="arrays" class="tutorial-section">
+        <h2>Arrays</h2>
+        <p>Enter valus for an array:</p>
+        <input type="text" id="array-input" placeholder="Enter comma-separated values">
+        <button id="array-submit">Display Array</button>
+        <div class="output" id="output-arrays"></div>
+    </div>
+
+    <div id="strings" class="tutorial-section">
+        <h2>Strings and Parsing</h2>
+        <p>Enter a string to convert it into a number:</p>
+        <input type="text" id="string-input" placeholder="Enter a string (e.g., '123')">
+        <button id="string-submit">Convert to Number</button>
+        <div class="output" id="output-strings"></div>
+    </div>
+
+    <div id="functions" class="tutorial-section">
+        <h2>Functions</h2>
+        <p>Enter a name to see how the great function works:</p>
+        <input type="text" id="function-name" placeholder="Enter name">
+        <button id="function-submit">Greet</button>
+        <div class="output" id="output-functions"></div>
+    </div>
+
+    <div id="events" class="tutorial-section">
+        <h2>Event Listeners</h2>
+        <p>Click the button to trigger an event:</p>
+        <button id="myButton">Click Me!</button>
+        <div class="output" id="output-events"></div>
+    </div>
+
+    <div id= "control-manipulation" class="tutorial-section">
+        <h2>Control Manipulation</h2>
+        <p>Select an option from the dropdown</p>
+        <select id="mySelect">
+            <option value="1">Option 1</option>
+            <option value="2">Option 2</option>
+            <option value="3">Option 3</option>
+        </select>
+        <button id="control-submit">Show Selected Option</button>
+        <div class="output" id="output-control-manipulation"></div>
+    </div>
+</div>
+    
+
+    <!--  jQuery and Script to Show Tutorials -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            //Hide all tutorial sections initially
+            $('.tutorial-section').hide();
+            // Show the selected tutorial based on the menu link clicked
+            $('#menu ul li a').click(function(){
+                var tutorialId = $(this).data('tutorial');
+
+                // Hide all sections and show the selected one
+                $(".tutorial-section").hide(); 
+                $('#' + tutorial).show(); 
+            });
+            //Tutorial actions
+            $("#var-submit").click(function() {
+                var name = $("#var-name").val();
+                var age = $("#var-age").val();
+                $("#output-variables").html('Name:${name}<br>Age:${age}');
+            });
+            $("#add-submit").click(function() {
+                var num1 = parseFloat($("#num1").val());
+                var num2 = parseFloat($("#num2").val());
+                var sum = num1 + num2;
+                $("#output-add-numbers").html('Sum: ${sum}');
+            });
+            $("#grade-submit").click(function() {
+                var grade = parseFloat($("#grade").val());
+                if (grade >= 50) {
+                    $("#output-if-statment").html('Student Passed');
+                } else {
+                    $("#output-if-statment").html('Student Failed');
+                }
+            });
+            $("#loop-submit").click(function() {
+                var num = parseInt($("#loop-number").val());
+                var output = "";
+                for (var i = 0; i <= number; i++) {
+                    output += 'Iteration ${i + 1}<br>';
+                }
+                $("#output-loops").html(output)
+        });
+            $("#array-submit").click(function() {
+                var values = $("#array-input").val().split(",");
+                $("#output-arrays").html('Array:[${values}]');
+            });
+            $("#string-submit").click(function() {
+                var str = $("#string-input").val();
+                var num = parseInt(str);
+                $("#output-function").html(message);
+            });
+            $("#function-submit").click(function() {
+                var name = $("#function-name").val();
+                var message = 'Hello, ${name}!';
+                $("#output-functions").html(message);
+            });
+            $("#myButton").click(function() {
+                alert("You clicked the button!");
+            });
+            $("#control-submit").click(function() {
+                var selectedValue = $("#mySelect").val();
+                $("#output-control-manipulation").html('Selected Option:$(selectedValue)');
+            });
+        });
+    </script>
+</body>
+</html>
